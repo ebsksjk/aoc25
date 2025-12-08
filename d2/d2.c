@@ -2,7 +2,7 @@
 #include "stdlib.h"
 #include "string.h"
 
-int counter = 0;
+long counter = 0;
 
 void process(char* seq){
   if(seq[0] == '\n') seq = &seq[1];
@@ -16,12 +16,14 @@ void process(char* seq){
 
   //printf("lower: %s - upper: %s\n", lower, upper);
 
-  int lowi = atoi(lower);
-  int uppi = atoi(upper);
+  long lowi = atol(lower);
+  long uppi = atol(upper);
+  
+  //printf("%s -> %ld; %s -> %ld\n", lower, lowi, upper, uppi);
 
   for(; lowi <= uppi; lowi++){
     char* current = calloc(strlen(upper), sizeof(char));
-    sprintf(current, "%d", lowi);
+    sprintf(current, "%ld", lowi);
     int len = strlen(current);
 
     if(len % 2 == 0){
@@ -34,7 +36,8 @@ void process(char* seq){
       if(lhalf[0] == '0') continue;
       //printf("lower: %s, upper: %s\n", lhalf, uhalf);
       if(strcmp(lhalf, uhalf) == 0){
-        printf("\t%s(%d) is invalid!!!\n", current, lowi);
+        printf("\t%s(%ld) is invalid!!!\n", current, lowi);
+        //printf("%s\n", current);
         counter += lowi;
       }
     }
@@ -61,7 +64,7 @@ int main(int c, char** v){
 
   while ((token = strsep(&buffer, ","))) process(token);
 
-  printf("total of all invalid ids: %d\n", counter);
+  printf("total of all invalid ids: %ld\n", counter);
   free(token);
   free(buffer);
 }
